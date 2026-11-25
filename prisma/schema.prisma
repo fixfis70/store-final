@@ -21,7 +21,7 @@ model Producto {
   garantia    String
   stock       Int
   fotografia  String?
-  precio      String
+  precio      Decimal @db.Decimal(10,2)
 
   especificaciones Especificacion[]
   consultados      Consultado[]
