@@ -1,4 +1,4 @@
-import {Producto} from "@/app/api/producto/service";
+import {Producto} from "@/app/api/tienda/producto/service";
 
 export interface Pedido {
     id: number;

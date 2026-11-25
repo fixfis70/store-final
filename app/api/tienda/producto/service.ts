@@ -4,9 +4,9 @@
 // [buscar por rango de precios]
 //
 
-import {Especificacion} from "@/app/api/especificacion/service";
-import {Consultado} from "@/app/api/consultado/service";
-import {Pedido} from "@/app/api/pedido/service";
+import {Especificacion} from "@/app/api/tienda/especificacion/service";
+import {Consultado} from "@/app/api/tienda/consultado/service";
+import {Pedido} from "@/app/api/tienda/pedido/service";
 import {prisma} from "@/lib/prisma";
 
 export interface Producto {

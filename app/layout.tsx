@@ -26,10 +26,10 @@ export default function RootLayout({children}: LayoutProps<"/">) {
     return (
         <html
             lang="en"
-            className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", ibmPlexSans.variable, sourceSans3Heading.variable)}
+            className={cn("dark", "h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", ibmPlexSans.variable, sourceSans3Heading.variable)}
         >
-        <body className="items-center min-h-full h-full w-full flex flex-col bg-zinc-950">
-        <div className="flex w-4xl h-full bg-zinc-900 text-amber-50 p-4 flex-col">
+        <body className="items-center min-h-full h-full w-full flex flex-col">
+        <div className="flex w-4xl h-full bg-card text-card-foreground p-4 flex-col border-x">
             {children}
         </div>
         </body>

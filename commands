@@ -1,3 +1,5 @@
+// para generar el autocompletado
 npx prisma generate
 
+//para regenerar/migrar la base de datos
 npx prisma migrate dev --name nombre_migracion
