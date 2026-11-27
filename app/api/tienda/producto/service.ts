@@ -25,13 +25,10 @@ export interface Producto {
     pedidos?: Pedido[];
 }
 
-// Prisma devuelve `precio` como Decimal (decimal.js), pero la interfaz Producto lo expone como number
-type ProductoFila = Awaited<ReturnType<typeof prisma.producto.findMany>>[number];
-
-const aProducto = (fila: ProductoFila): Producto => ({
-    ...fila,
-    precio: fila.precio.toNumber(),
-});
+const reparar = (f: any) => ({
+    ...f,
+    precio: f.precio.toNumber()
+})
 
 class ProductoService implements ServiceModel<Producto>{
     async buscar(querry: string): Promise<Producto[]> {
@@ -53,11 +50,11 @@ class ProductoService implements ServiceModel<Producto>{
             }
         })
 
-        return filas.map(aProducto);
+        return filas.map(reparar)
     }
     async buscarTodos(): Promise<Producto[]> {
         const filas = await prisma.producto.findMany();
-        return filas.map(aProducto);
+        return filas.map(reparar)
     }
 
     async buscarPorRangoPrecio(min: number, max: number): Promise<Producto[]>{
@@ -69,8 +66,7 @@ class ProductoService implements ServiceModel<Producto>{
                 }
             }
         })
-
-        return filas.map(aProducto);
+        return filas.map(reparar)
     }
 }
 
