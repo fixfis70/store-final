@@ -19,6 +19,7 @@ import {
     SelectTrigger,
     SelectValue
 } from "@/components/ui/select";
+import {playVoice} from "@/lib/client/voiceLib";
 
 const chartData = [
     {month: "January", desktop: 186, mobile: 80},
@@ -82,9 +83,10 @@ export default function Page() {
                 console.error("Error al consultar /api/ai:", rp.status)
                 return
             }
-
             const json = await rp.json()
             setBubbles((prev) => [...prev, {content: json.text, fromClient: false}])
+
+            void playVoice(json.text)
         } catch (error) {
             console.error(error)
         } finally {

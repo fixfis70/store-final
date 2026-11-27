@@ -53,7 +53,11 @@ class ProductoService implements ServiceModel<Producto>{
         return filas.map(reparar)
     }
     async buscarTodos(): Promise<Producto[]> {
-        const filas = await prisma.producto.findMany();
+        const filas = await prisma.producto.findMany({
+            include: {
+                especificaciones: true
+            }
+        });
         return filas.map(reparar)
     }
 
