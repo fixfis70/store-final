@@ -8,9 +8,10 @@ export async function GET(req: NextRequest){
     const MIN = req.nextUrl.searchParams.get("min");
     const MAX = req.nextUrl.searchParams.get("max");
 
-    if (q) return NextResponse.json(await productoService.buscar(q))
 
-    if (MIN && MAX) return NextResponse.json(await productoService.buscarPorRangoPrecio(parseFloat(MIN),parseFloat(MAX)))
+    if (MIN && MAX && q) return NextResponse.json(await productoService.buscarPorRangoPrecio(q,parseFloat(MIN),parseFloat(MAX)))
+
+    if (q) return NextResponse.json(await productoService.buscar(q))
 
     const l = await productoService.buscarTodos()
 

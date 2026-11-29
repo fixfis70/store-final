@@ -1,16 +1,15 @@
 "use client";
 
-"use client";
-
 import {Bar, BarChart} from "recharts"
 import {Card, CardHeader} from "@/components/ui/card";
 import {type ChartConfig} from "@/components/ui/chart"
 import {ChartContainer} from "@/components/ui/chart";
 import {ChartTooltip, ChartTooltipContent} from "@/components/ui/chart"
 import {Bubble, BubbleContent} from "@/components/ui/bubble";
+import {Markdown} from "@/components/ui/markdown";
 import {ScrollArea} from "@/components/ui/scroll-area";
 import {Textarea} from "@/components/ui/textarea";
-import {useState} from "react";
+import {useRef, useState} from "react";
 import {Skeleton} from "@/components/ui/skeleton";
 import {playVoice} from "@/lib/client/voiceLib";
 
@@ -34,6 +33,7 @@ export default function Page() {
     const [bubbles, setBubbles] = useState<ChatBubble[]>(bubblesDataInit)
     const [waitingResponse, setWaitingResponse] = useState(false)
     const [prompt, setPrompt] = useState("")
+    const lastId = useRef<string|null>(null);
 
     async function enviarPrompt() {
         const texto = prompt.trim()
@@ -49,16 +49,24 @@ export default function Page() {
             const rp = await fetch("/api/tienda/chatbot", {
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
-                body: JSON.stringify({question: texto})
+                body: JSON.stringify(
+                    {
+                        question: texto,
+                        lastId: lastId.current
+                    }
+                )
             })
             if (!rp.ok) {
-                console.error("Error al consultar /api/ai:", rp.status)
+                console.error("Error al consultar /api/tienda/chatbot:", rp.status)
                 return
             }
+
             const json = await rp.json()
+
+            lastId.current = json.lastId
             setBubbles((prev) => [...prev, {content: json.text, fromClient: false}])
 
-            void playVoice(json.text)
+            //void playVoice(json.text)
         } catch (error) {
             console.error(error)
         } finally {
@@ -85,7 +93,12 @@ export default function Page() {
                             const color = b.fromClient ? "default" : "muted"
                             return (
                                 <Bubble key={key} align={aling} variant={color}>
-                                    <BubbleContent>{b.content}</BubbleContent>
+                                    <BubbleContent>
+                                        {b.fromClient
+                                            ? b.content
+                                            : <Markdown>{b.content}</Markdown>
+                                        }
+                                    </BubbleContent>
                                 </Bubble>
                             )
                         })}
