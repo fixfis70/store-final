@@ -66,7 +66,7 @@ export default function Page() {
             lastId.current = json.lastId
             setBubbles((prev) => [...prev, {content: json.text, fromClient: false}])
 
-            //void playVoice(json.text)
+            void playVoice(json.text)
         } catch (error) {
             console.error(error)
         } finally {

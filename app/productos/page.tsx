@@ -17,7 +17,7 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table"
-import {useEffect, useState} from "react";
+import {ReactElement, useEffect, useState} from "react";
 import {Producto} from "@/app/api/tienda/producto/service";
 import {Skeleton} from "@/components/ui/skeleton";
 import {Button} from "@/components/ui/button";
@@ -64,14 +64,14 @@ export default function TablasPage() {
                 <Input
                     type={"number"}
                     value={min}
-                    onChange={e=>setMin(e.target.value)}
+                    onChange={e=>setMin(parseFloat(e.target.value))}
                     placeholder={"min"}
                 >
                 </Input>
                 <Input
                     type={"number"}
                     value={max}
-                    onChange={e=>setMax(e.target.value)}
+                    onChange={e=>setMax(parseFloat(e.target.value))}
                     placeholder={"max"}
                 >
                 </Input>
@@ -145,7 +145,7 @@ function SkeletonList() {
     );
 }
 
-export function HoverCardDemo({p, c}: { p: Producto, c: Element }) {
+export function HoverCardDemo({p, c}: { p: Producto, c: ReactElement }) {
     return (
         <HoverCard>
             <HoverCardTrigger delay={10} closeDelay={100} render={c}/>

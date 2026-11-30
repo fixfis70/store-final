@@ -26,7 +26,7 @@ export interface Producto {
     pedidos?: Pedido[];
 }
 
-const reparar = (f: any) => ({
+export const reparar = (f: any) => ({
     ...f,
     precio: f.precio.toNumber()
 })
@@ -111,6 +111,7 @@ class ProductoService implements ServiceModel<Producto> {
         return filas.map(reparar)
     }
 
+    // Aqui hacemos un insert a la tabla consultas
     async obtenerDatosTecnicos(id: number): Promise<Producto | null> {
         const producto = await prisma.producto.findFirst({
             include: {
@@ -122,6 +123,16 @@ class ProductoService implements ServiceModel<Producto> {
                 }
             }
         })
+
+        if (!producto) {
+            void prisma.consultado.create({
+                data: {
+                    idProducto:id,
+                    fechaHora: new Date()
+                }
+            })
+        }
+
         return producto ? reparar(producto) : null
     }
 }
