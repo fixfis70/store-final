@@ -58,8 +58,8 @@ function Tabla({data}: { data?: Pedido[] }) {
             <TableHeader>
                 <TableRow>
                     <TableHead>ID</TableHead>
-                    <TableHead>Dni</TableHead>
                     <TableHead>Dia</TableHead>
+                    <TableHead>Dni</TableHead>
                     <TableHead>Producto</TableHead>
                     <TableHead>Cantidad</TableHead>
                     <TableHead>Total</TableHead>
