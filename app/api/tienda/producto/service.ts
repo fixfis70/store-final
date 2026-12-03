@@ -124,13 +124,17 @@ class ProductoService implements ServiceModel<Producto> {
             }
         })
 
-        if (!producto) {
-            void prisma.consultado.create({
-                data: {
-                    idProducto:id,
-                    fechaHora: new Date()
-                }
-            })
+        if (producto) {
+            try {
+                await prisma.consultado.create({
+                    data: {
+                        idProducto: id,
+                        fechaHora: new Date()
+                    }
+                })
+            } catch (e) {
+                console.error("No se pudo registrar el consultado", e)
+            }
         }
 
         return producto ? reparar(producto) : null
